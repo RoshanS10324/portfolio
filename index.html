@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roshan Kumar S.</title>
+<meta name="claude:search" content="Personal portfolio of Roshan Kumar S., a full-stack developer and AI automation engineer in Coimbatore, India. Shows his tech stack, four production systems built at ROR Technologies (workflow and approvals platform, cloud provisioning engine, AI screening pipeline, mobile extensions), his experience and education, and how to contact him. Developer portfolio, resume site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a systems-diagram portfolio. The hero is a live workflow (request -> normalize -> verify -> approve -> provision), the same shape as the engines Roshan builds; the rest of the page reads like a clean spec sheet. */
+:root{
+  --bg:#F2F4F7; --surface:#FFFFFF; --surface-2:#E8ECF2; --line:#CDD4DF;
+  --fg:#12161D; --muted:#4D5766; --accent:#C2410C; --accent-ink:#FFFFFF; --ok:#0F766E;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1218; --surface:#161B24; --surface-2:#1D2430; --line:#2A3342;
+  --fg:#E9EDF4; --muted:#9AA5B8; --accent:#FF8A4C; --accent-ink:#1A0E06; --ok:#4FD1C0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1218; --surface:#161B24; --surface-2:#1D2430; --line:#2A3342;
+  --fg:#E9EDF4; --muted:#9AA5B8; --accent:#FF8A4C; --accent-ink:#1A0E06; --ok:#4FD1C0; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--font-mono)}
+.label{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.brand{font-family:var(--font-display);font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--accent);color:var(--accent-ink);font-style:normal;font-size:13px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:6px}
+nav a:hover{color:var(--fg);background:var(--surface-2)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--font-body);padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+#theme{padding:8px 10px;line-height:1}
+
+/* hero */
+.hero{padding-block:clamp(40px,8vw,88px) clamp(32px,5vw,56px)}
+.status{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--font-mono);color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);font-weight:800;margin-top:24px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:56ch;margin-top:22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* pipeline */
+.pipe{margin-top:clamp(36px,6vw,64px);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.pipe-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;list-style:none;padding:0;margin:0}
+.flow::before{content:"";position:absolute;left:10%;right:10%;top:22px;height:2px;background:var(--line)}
+.flow::after{content:"";position:absolute;top:18px;left:10%;width:10px;height:10px;border-radius:50%;background:var(--accent);animation:run 6s linear infinite}
+@keyframes run{from{left:10%}to{left:calc(90% - 10px)}}
+.node{position:relative;text-align:center;padding:0 6px}
+.node b{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 12px;border-radius:50%;background:var(--bg);border:2px solid var(--line);font:500 13px var(--font-mono);color:var(--muted);position:relative;z-index:1;transition:.3s}
+.node.on b{border-color:var(--accent);color:var(--accent)}
+.node strong{display:block;font-family:var(--font-display);font-size:15px}
+.node span{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:4px}
+.fallback{margin-top:22px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;font:13px var(--font-mono);color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.fallback b{color:var(--ok);font-weight:500}
+
+/* sections */
+section{padding-block:clamp(40px,7vw,80px);border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+.sec-head p{color:var(--muted);max-width:60ch;align-self:end}
+@media(max-width:760px){.sec-head{grid-template-columns:1fr;gap:12px}.flow{grid-template-columns:1fr;gap:18px}.flow::before,.flow::after{display:none}.node{display:grid;grid-template-columns:44px 1fr;gap:0 14px;text-align:left;align-items:center}.node b{margin:0;grid-row:span 2}.node span{margin:0}}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.stack{grid-template-columns:1fr}}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.group h3{font-size:1.2rem;margin:6px 0 6px}
+.group p{color:var(--muted);font-size:15px;margin-bottom:16px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font:500 13px var(--font-mono);padding:5px 10px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line)}
+
+/* work */
+.work{display:grid;gap:16px}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px)}
+@media(max-width:760px){.case{grid-template-columns:1fr;gap:18px}}
+.case h3{font-size:clamp(1.3rem,2.6vw,1.8rem);margin:8px 0 12px}
+.case p{color:var(--muted)}
+.case ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}
+.case li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.case li:last-child{border:0}
+.case li::before{content:"\2192";color:var(--accent);font-family:var(--font-mono)}
+.nda{margin-top:18px;display:flex;gap:10px;align-items:center;font:13px var(--font-mono);color:var(--muted)}
+
+/* timeline */
+.tl{display:grid;gap:0}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding-block:22px;border-bottom:1px solid var(--line)}
+.row:first-child{border-top:1px solid var(--line)}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px}}
+.row h3{font-size:1.25rem}
+.row .where{color:var(--muted);margin-top:2px}
+.row ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.row li{margin-bottom:4px}
+
+/* research */
+.research{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.research{grid-template-columns:1fr}}
+.term{background:#0B0E13;color:#D9DEE8;border-radius:12px;padding:20px;font:14px/1.7 var(--font-mono);border:1px solid var(--line)}
+.term .p{color:#FF8A4C}.term .g{color:#4FD1C0}.term .m{color:#7C879B}
+.term h3{font:700 1.15rem var(--font-display);color:#fff;margin:4px 0 8px}
+.term p{color:#AEB8C8;font-family:var(--font-body);font-size:15px;line-height:1.55;margin-bottom:14px}
+
+/* contact */
+.contact{padding-block:clamp(48px,8vw,96px);border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(2.2rem,6vw,4.2rem);max-width:16ch}
+.contact .lede{margin-top:16px}
+.mailrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.mail{font:500 15px var(--font-mono);padding:12px 14px;border:1px solid var(--line);background:var(--surface);border-radius:8px;user-select:all;overflow-wrap:anywhere}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
+.links a{color:var(--muted)}
+.links a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.flow::after{display:none}}
+</style>
+
+
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><i>RK</i>Roshan Kumar S.</a>
+    <nav aria-label="Sections">
+      <a href="#stack">Stack</a><a href="#work">Work</a><a href="#path">Path</a><a href="#research">Research</a>
+    </nav>
+    <button id="theme" class="btn" type="button" aria-label="Toggle light or dark theme">&#9680;</button>
+    <a class="btn primary" href="#contact">Let's talk</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <span class="status"><span class="dot"></span>Available from 11 Dec 2026 &middot; Coimbatore &middot; Remote OK</span>
+    <h1>I build the systems that run <em>themselves.</em></h1>
+    <p class="lede">Full-stack developer and AI automation engineer. I connect React and Next.js products to n8n workflows, Supabase backends and LLM pipelines, so approvals, provisioning and screening happen without someone babysitting them.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See the systems</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+
+    <div class="pipe" aria-label="Diagram of a provisioning workflow">
+      <div class="pipe-head">
+        <span class="label">Pattern I build most: request to provisioned</span>
+        <span class="label" id="pipe-state">running</span>
+      </div>
+      <ol class="flow" id="flow">
+        <li class="node on"><b>01</b><div><strong>Ingest</strong><span>Requests from forms, chat and email</span></div></li>
+        <li class="node"><b>02</b><div><strong>Normalize</strong><span>One clean schema, whatever the source</span></div></li>
+        <li class="node"><b>03</b><div><strong>Verify</strong><span>Policy checks before anything runs</span></div></li>
+        <li class="node"><b>04</b><div><strong>Approve</strong><span>A human gate that blocks unauthorized deploys</span></div></li>
+        <li class="node"><b>05</b><div><strong>Provision</strong><span>Azure VM created, status written back</span></div></li>
+      </ol>
+      <div class="fallback"><span class="m">on failure</span><b>retry</b> &rarr; <b>fallback path</b> &rarr; <b>notify owner</b></div>
+    </div>
+  </div>
+</div>
+
+<section id="stack"><div class="wrap">
+  <div class="sec-head"><h2>Stack</h2><p>What I reach for day to day, grouped by the job it does.</p></div>
+  <div class="stack">
+    <div class="group"><span class="label">Interface</span><h3>Web and mobile UI</h3><p>Fast, clear interfaces that work the same on a phone and a desktop.</p>
+      <div class="tags"><span>JavaScript</span><span>React</span><span>Next.js</span><span>React Native</span><span>Tailwind CSS</span></div></div>
+    <div class="group"><span class="label">Foundation</span><h3>Backend, auth and data</h3><p>The parts users never see: identity, data and the APIs between them.</p>
+      <div class="tags"><span>Python</span><span>Supabase</span><span>PostgreSQL</span><span>Clerk</span><span>REST APIs</span><span>Redis</span><span>BullMQ</span></div></div>
+    <div class="group"><span class="label">Automation</span><h3>Workflow orchestration</h3><p>Pipelines that connect tools, webhooks and databases without manual steps.</p>
+      <div class="tags"><span>n8n</span><span>Webhooks</span><span>Azure VM provisioning</span></div></div>
+    <div class="group"><span class="label">AI</span><h3>AI-native engineering</h3><p>LLM features with guardrails and evaluation, built with AI tooling.</p>
+      <div class="tags"><span>LangGraph</span><span>LLM agents</span><span>AI voice agents</span><span>Cursor</span><span>AI harness engineering</span></div></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sec-head"><h2>Systems I've shipped</h2><p>Production work at ROR Technologies. Client details are confidential, so these show the architecture and the parts I built.</p></div>
+  <div class="work">
+    <article class="case"><div><span class="label">Workflow and access control</span><h3>Multi-tier approvals platform</h3>
+      <p>An HR leave and attendance platform where requests move through a two-tier approval chain, with role-based access and biometric verification.</p>
+      <div class="tags" style="margin-top:16px"><span>Next.js</span><span>React</span><span>Supabase</span><span>Tailwind CSS</span></div></div>
+      <ul><li>Two-tier approvals with role-based access control</li><li>Attendance regularization requests</li><li>Face ID verification integrated into the flow</li></ul></article>
+    <article class="case"><div><span class="label">Cloud automation</span><h3>Cloud provisioning engine</h3>
+      <p>Takes requests from several channels, normalizes them, checks policy and provisions Azure virtual machines. An approval gate blocks unauthorized deployments.</p>
+      <div class="tags" style="margin-top:16px"><span>n8n</span><span>Python</span><span>Supabase</span><span>REST APIs</span></div></div>
+      <ul><li>Multi-channel input ingestion</li><li>Data normalization and policy verification</li><li>Automated fallback handling when a step fails</li></ul></article>
+    <article class="case"><div><span class="label">AI pipeline</span><h3>AI voice and screening pipeline</h3>
+      <p>Parses resumes, generates screening questions for each candidate and reports analytics as the screening runs.</p>
+      <div class="tags" style="margin-top:16px"><span>Next.js</span><span>React</span><span>Supabase</span><span>AI APIs</span></div></div>
+      <ul><li>Automated resume parsing</li><li>Dynamic question generation</li><li>Real-time analytics</li></ul></article>
+    <article class="case"><div><span class="label">Mobile</span><h3>Cross-platform extensions</h3>
+      <p>Brings enterprise HR and finance workflows to Android and iOS so approvals don't wait for a laptop.</p>
+      <div class="tags" style="margin-top:16px"><span>React Native</span><span>JavaScript</span><span>Clerk</span></div></div>
+      <ul><li>Shared auth with the web platform</li><li>HR and finance flows on Android and iOS</li></ul></article>
+  </div>
+  <p class="nda"><span class="dot"></span>Source and live demos are limited by NDA. Happy to walk through any of these on a call.</p>
+</div></section>
+
+<section id="path"><div class="wrap">
+  <div class="sec-head"><h2>Path so far</h2><p>Hands-on work first, backed by a degree and structured web training.</p></div>
+  <div class="tl">
+    <div class="row"><div class="label">Aug 2026 &ndash; Present</div><div><h3>Software Engineer Trainee</h3><p class="where">ROR Technologies &middot; Coimbatore</p>
+      <ul><li>Build full-stack features with React, Next.js, Supabase and PostgreSQL</li><li>Run background job queues with Redis and BullMQ</li><li>Design and deploy AI-driven workflow automations with n8n and Python</li></ul></div></div>
+    <div class="row"><div class="label">Feb &ndash; Jul 2026</div><div><h3>Software Engineer Intern</h3><p class="where">ROR Technologies &middot; Coimbatore</p>
+      <ul><li>Built an HR leave and attendance platform with Face ID verification</li><li>Automated Azure VM provisioning with an approval gate that blocks unauthorized deployments</li></ul></div></div>
+    <div class="row"><div class="label">Aug 2025</div><div><h3>Web Engineering Certification</h3><p class="where">Selfmade Ninja Academy</p></div></div>
+    <div class="row"><div class="label">2021 &ndash; 2025</div><div><h3>B.Tech, Information Technology</h3><p class="where">Oxford Engineering College &middot; Tiruchirappalli</p></div></div>
+  </div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <div class="sec-head"><h2>Evening research</h2><p>What I'm studying outside work, so the next system is more reliable than the last.</p></div>
+  <div class="research">
+    <div class="term"><span class="m">// primary focus</span><h3>AI harness engineering</h3><p>Structured setups around LLMs: guardrails that keep agents in bounds, context that reaches the model in the right order, and evaluation that catches regressions.</p>
+      <div><span class="p">$</span> <span class="g">agent</span> guardrails &middot; context orchestration &middot; LLM evals</div></div>
+    <div class="term"><span class="m">// secondary focus</span><h3>Scaling what works</h3><p>Growing cross-platform React Native architectures, and pairing n8n automation with full-stack microservices.</p>
+      <div><span class="p">$</span> <span class="g">build</span> react-native &middot; n8n + microservices</div></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Let's build something that holds up.</h2>
+  <p class="lede">Open to full-time roles in Coimbatore, Chennai, Bengaluru or remote. I can start from 11 December 2026.</p>
+  <div class="mailrow">
+    <span class="mail" id="email">roshans71mly@gmail.com</span>
+    <button class="btn primary" type="button" id="copy">Copy email</button>
+    <a class="btn" href="mailto:roshans71mly@gmail.com">Open mail app</a>
+  </div>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/roshan-kumar-158b2a323" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/ROSHAN167814" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></section>
+</main>
+
+<div class="wrap"><footer><span>Roshan Kumar S. &middot; Coimbatore, India</span><span class="mono">human-led, AI-assisted</span></footer></div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('rk-theme');if(t)root.setAttribute('data-theme',t)}catch(e){}
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var next=dark?'light':'dark';root.setAttribute('data-theme',next);
+    try{localStorage.setItem('rk-theme',next)}catch(e){}
+  });
+  var nodes=[].slice.call(document.querySelectorAll('#flow .node')),i=0;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setInterval(function(){i=(i+1)%nodes.length;nodes.forEach(function(n,k){n.classList.toggle('on',k===i)})},1200);
+  }
+  var btn=document.getElementById('copy'),mail=document.getElementById('email');
+  btn.addEventListener('click',function(){
+    function done(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy email'},1800)}
+    function fallback(){var r=document.createRange();r.selectNodeContents(mail);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Press Ctrl+C';}
+    try{navigator.clipboard.writeText(mail.textContent).then(done,fallback)}catch(e){fallback()}
+  });
+})();
+</script>
+
+</body>
+</html>
