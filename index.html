@@ -83,6 +83,12 @@ section{padding-block:clamp(40px,7vw,80px);border-top:1px solid var(--line)}
 .sec-head p{color:var(--muted);max-width:60ch;align-self:end}
 @media(max-width:760px){.sec-head{grid-template-columns:1fr;gap:12px}.flow{grid-template-columns:1fr;gap:18px}.flow::before,.flow::after{display:none}.node{display:grid;grid-template-columns:44px 1fr;gap:0 14px;text-align:left;align-items:center}.node b{margin:0;grid-row:span 2}.node span{margin:0}}
 
+.about{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;align-items:start}
+.photo-wrap{position:relative;width:180px;height:180px}.photo-wrap .photo{position:absolute;inset:0}.ph{display:grid;place-items:center;font:800 3rem var(--font-display);color:var(--accent)}
+.photo{width:180px;height:180px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);background:var(--surface-2)}
+.about-text{display:grid;gap:14px;color:var(--muted);max-width:68ch}
+.about-text p{margin:0}.certs{color:var(--fg)}
+@media(max-width:700px){.about{grid-template-columns:1fr;gap:20px}.photo-wrap,.photo{width:128px;height:128px}}
 /* stack */
 .stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:700px){.stack{grid-template-columns:1fr}}
@@ -142,7 +148,7 @@ footer{border-top:1px solid var(--line);padding-block:24px calc(24px + env(safe-
   <div class="wrap">
     <a class="brand" href="#top"><i>RK</i>Roshan Kumar S.</a>
     <nav aria-label="Sections">
-      <a href="#stack">Stack</a><a href="#work">Work</a><a href="#path">Path</a><a href="#research">Research</a>
+      <a href="#about">About</a><a href="#stack">Stack</a><a href="#work">Work</a><a href="#path">Path</a><a href="#research">Research</a>
     </nav>
     <button id="theme" class="btn" type="button" aria-label="Toggle light or dark theme">&#9680;</button>
     <a class="btn primary" href="#contact">Let's talk</a>
@@ -157,6 +163,7 @@ footer{border-top:1px solid var(--line);padding-block:24px calc(24px + env(safe-
     <p class="lede">Full-stack developer and AI automation engineer. I connect React and Next.js products to n8n workflows, Supabase backends and LLM pipelines, so approvals, provisioning and screening happen without someone babysitting them.</p>
     <div class="cta">
       <a class="btn primary" href="#work">See the systems</a>
+      <a class="btn" href="Roshan_Kumar_Resume.pdf" download>&darr; Download resume</a>
       <a class="btn" href="#contact">Get in touch</a>
     </div>
 
@@ -177,15 +184,31 @@ footer{border-top:1px solid var(--line);padding-block:24px calc(24px + env(safe-
   </div>
 </div>
 
+<section id="about"><div class="wrap">
+  <div class="sec-head"><h2>About me</h2><p>The short version, for recruiters and hiring managers.</p></div>
+  <div class="about">
+    <div class="photo-wrap"><span class="photo ph" aria-hidden="true">RK</span><img class="photo" src="roshan.jpg" alt="Portrait of Roshan Kumar S." width="180" height="180" onerror="this.remove()"></div>
+    <div class="about-text">
+      <p>I'm a full-stack developer and AI workflow automation engineer based in Coimbatore. I have 11 months of hands-on industry experience at ROR Technologies and a B.E. in Information Technology (2025) from Oxford Engineering College.</p>
+      <p>I build end-to-end web apps and the automations behind them: React and Next.js on the front, Supabase and PostgreSQL underneath, and n8n, Python and LLM agents connecting everything. I'm looking for Software Developer, Full-Stack or AI Automation roles in Coimbatore, Chennai, Bengaluru or remote, and I can join from 11 December 2026.</p>
+      <p class="certs"><span class="label">Certifications</span><br>IBM Data Analyst with Python &middot; Claude Code Certified &middot; Web Engineering Certificate &middot; Generative AI: From Prompts to Partnership</p>
+      <div class="cta" style="margin-top:20px">
+        <a class="btn primary" href="Roshan_Kumar_Resume.pdf" download>&darr; Download resume (PDF)</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <section id="stack"><div class="wrap">
   <div class="sec-head"><h2>Stack</h2><p>What I reach for day to day, grouped by the job it does.</p></div>
   <div class="stack">
     <div class="group"><span class="label">Interface</span><h3>Web and mobile UI</h3><p>Fast, clear interfaces that work the same on a phone and a desktop.</p>
-      <div class="tags"><span>JavaScript</span><span>React</span><span>Next.js</span><span>React Native</span><span>Tailwind CSS</span></div></div>
+      <div class="tags"><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>React Native</span><span>Tailwind CSS</span></div></div>
     <div class="group"><span class="label">Foundation</span><h3>Backend, auth and data</h3><p>The parts users never see: identity, data and the APIs between them.</p>
-      <div class="tags"><span>Python</span><span>Supabase</span><span>PostgreSQL</span><span>Clerk</span><span>REST APIs</span><span>Redis</span><span>BullMQ</span></div></div>
+      <div class="tags"><span>Python</span><span>Node.js</span><span>Supabase</span><span>PostgreSQL</span><span>Clerk</span><span>REST APIs</span><span>Redis</span><span>BullMQ</span></div></div>
     <div class="group"><span class="label">Automation</span><h3>Workflow orchestration</h3><p>Pipelines that connect tools, webhooks and databases without manual steps.</p>
-      <div class="tags"><span>n8n</span><span>Webhooks</span><span>Azure VM provisioning</span></div></div>
+      <div class="tags"><span>n8n</span><span>Webhooks</span><span>Azure VM provisioning</span><span>Gemini AI</span></div></div>
     <div class="group"><span class="label">AI</span><h3>AI-native engineering</h3><p>LLM features with guardrails and evaluation, built with AI tooling.</p>
       <div class="tags"><span>LangGraph</span><span>LLM agents</span><span>AI voice agents</span><span>Cursor</span><span>AI harness engineering</span></div></div>
   </div>
@@ -243,6 +266,7 @@ footer{border-top:1px solid var(--line);padding-block:24px calc(24px + env(safe-
     <span class="mail" id="email">roshans71mly@gmail.com</span>
     <button class="btn primary" type="button" id="copy">Copy email</button>
     <a class="btn" href="mailto:roshans71mly@gmail.com">Open mail app</a>
+    <a class="btn" href="Roshan_Kumar_Resume.pdf" download>&darr; Resume (PDF)</a>
   </div>
   <div class="links">
     <a href="https://www.linkedin.com/in/roshan-kumar-158b2a323" target="_blank" rel="noopener">LinkedIn</a>
